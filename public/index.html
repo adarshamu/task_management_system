@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SDM Task Manager</title>
+  <style>
+    body {
+       margin: 0; 
+       font-family: 'Segoe UI', Arial, sans-serif; 
+       background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+       height: 100vh; 
+       display: flex;
+       flex-direction: column; 
+        }
+    .loading { 
+      flex: 1;
+      display: flex; 
+      flex-direction: column;
+      justify-content: center; 
+      align-items: center; 
+      text-align: center; 
+      padding: 2rem; 
+      }
+    .loading img {
+       height: 140px; 
+       width: auto; 
+       filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+       border-radius: 16px; 
+       background: rgba(255,255,255,0.9);
+       padding: 16px; 
+       margin-bottom: 2rem;
+         }
+    .loading h1 { 
+      font-size: 2rem; 
+      color: #003a75; 
+      margin-bottom: 0.5rem; 
+    }
+    .loading p { 
+      color: #555; 
+      font-size: 1.2rem; 
+    }
+    iframe {
+       border: none; 
+       width: 100%; 
+       height: 100%; 
+       flex: 1; 
+      }
+  </style>
+</head>
+<body>
+  <div class="loading">
+    <img src="static/task.png" alt="SDM College Logo">
+    <h1>SDM Task Manager</h1>
+    <p>Loading your dashboard...</p>
+  </div>
+
+  <iframe src="http://10.0.2.2:5000/" id="appFrame"></iframe>
+
+  <script>
+    const iframe = document.getElementById('appFrame');
+    const loading = document.querySelector('.loading');
+    iframe.onload = () => loading.style.display = 'none';
+    setTimeout(() => loading.style.display = 'none', 12000); // fallback
+  </script>
+</body>
+</html>

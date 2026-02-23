@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Login - Task Management System</title>
+
+<style>
+
+  *, *::before, *::after {
+     box-sizing: border-box;
+      margin: 0;
+       padding: 0;
+       }
+
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #333;
+    line-height: 1.6;
+  }
+
+  header {
+    width: 100%;
+    background: linear-gradient(to right, #0078d7, #005a9e);
+    color: white;
+    padding: 2rem 2rem 3.5rem;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.2rem;
+  }
+
+  header img {
+    height: 110px;          
+    width: auto;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+    border-radius: 12px;
+    padding: 8px;
+    background: rgba(255,255,255,0.15);
+  }
+
+  header h1 {
+    font-size: 1.95rem;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    max-width: 960px;
+    line-height: 1.3;
+  }
+
+  .login-container {
+    background: white;
+    padding: 2.5rem 2.8rem;
+    border-radius: 18px;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.14);
+    width: 340px;            
+    margin: 2.5rem auto;
+    text-align: center;
+    border: 1px solid #e0e7ff;
+  }
+
+  .login-container h2 {
+    font-size: 1.75rem;
+    color: #003a75;
+    margin-bottom: 1.8rem;
+    font-weight: 600;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  label {
+    text-align: left;
+    font-weight: 600;
+    color: #444;
+    font-size: 0.94rem;
+  }
+
+  input[type="text"],
+  input[type="password"] {
+    padding: 0.95rem 1rem;
+    font-size: 1rem;
+    border: 2px solid #ddd;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    background-color: #fafbff;
+  }
+
+  input[type="text"]:focus,
+  input[type="password"]:focus {
+    outline: none;
+    border-color: #0078d7;
+    background-color: white;
+    box-shadow: 0 0 0 4px rgba(0, 120, 215, 0.18);
+  }
+
+  button {
+    background: linear-gradient(to right, #0078d7, #005a9e);
+    color: white;
+    padding: 1rem;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.12rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 1rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 20px rgba(0, 120, 215, 0.35);
+  }
+
+  button:hover {
+    background: linear-gradient(to right, #005a9e, #004a87);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(0, 120, 215, 0.45);
+  }
+
+  .flash-error, .flash-success {
+    padding: 1rem;
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+    font-size: 0.95rem;
+    border-left: 6px solid;
+  }
+  .flash-error {
+    background-color: #fce8e6;
+    color: #c53030;
+    border-left-color: #c53030;
+  }
+  .flash-success {
+    background-color: #d4edda;
+    color: #155724;
+    border-left-color: #28a745;
+  }
+
+  .message {
+    margin-top: 2rem;
+    font-size: 0.95rem;
+    color: #555;
+    line-height: 1.7;
+  }
+
+  .message a {
+    color: #0078d7;
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .message a:hover {
+    color: #005a9e;
+    text-decoration: underline;
+  }
+
+  @media (max-width: 480px) {
+    header {
+      padding: 3rem 1rem;
+    }
+    header img {
+      height: 90px;
+    }
+    header h1 {
+      font-size: 1.6rem;
+    }
+    .login-container {
+      width: 92%;
+      padding: 2.2rem 2rem;
+      margin: 2rem auto;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <img src="{{ url_for('static', filename='sdm_logo.png') }}" alt="SDM College Logo">
+  <h1>Sri Dharmasthala Manjunatheshwara College (Autonomous) Ujire-574 240</h1>
+</header>
+
+<div class="login-container">
+  <h2>Login</h2>
+
+  {% with messages = get_flashed_messages(category_filter=["error", "success"]) %}
+    {% if messages %}
+      <div class="flash-{{ 'error' if 'Invalid' in messages[0] or 'Failed' in messages[0] else 'success' }}">
+        {{ messages[0] }}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <form method="POST" action="{{ url_for('login') }}">
+    <label for="username">Username</label>
+    <input type="text" id="username" name="username" required autofocus placeholder="Enter your username" />
+
+    <label for="password">Password</label>
+    <input type="password" id="password" name="password" required placeholder="Enter your password" />
+
+    <button type="submit">Log In</button>
+  </form>
+
+  <div class="message">
+    Don't have an account? <a href="{{ url_for('register') }}">Register here</a><br/><br/>
+    Forgot your password? <a href="{{ url_for('forgot_password') }}">Reset here</a>
+  </div>
+</div>
+
+</body>
+</html>

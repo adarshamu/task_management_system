@@ -1,0 +1,8 @@
+node_modules/
+.env
+.idea/
+__pycache__/
+*.pyc
+task_management.db
+uploads/
+android/

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Edit Task - Task Management System</title>
+
+<style>
+  *, *::before, *::after {
+     box-sizing: border-box;
+      margin: 0; 
+      padding: 0; 
+    }
+
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    color: #333;
+    line-height: 1.6;
+  }
+
+  header {
+    width: 100%;
+    background: linear-gradient(to right, #0078d7, #005a9e);
+    color: white;
+    padding: 4rem 2rem 3.5rem;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.2rem;
+  }
+
+  header img {
+    height: 110px;
+    width: auto;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+    border-radius: 12px;
+    padding: 8px;
+    background: rgba(255,255,255,0.15);
+  }
+
+  header h1 {
+    font-size: 1.95rem;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    max-width: 960px;
+    line-height: 1.3;
+  }
+
+  main {
+    flex: 1;
+    max-width: 800px;
+    margin: 3rem auto;
+    background: white;
+    padding: 3rem 3.5rem;
+    border-radius: 18px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.14);
+    border: 1px solid #e0e7ff;
+  }
+
+  main h2 {
+    font-size: 1.9rem;
+    color: #003a75;
+    margin-bottom: 2rem;
+    font-weight: 600;
+    text-align: center;
+    border-bottom: 3px solid #0078d7;
+    padding-bottom: 0.8rem;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+  }
+
+  label {
+    font-weight: 600;
+    color: #333;
+    font-size: 1rem;
+  }
+
+  input[type="text"],
+  input[type="date"],
+  input[type="file"],
+  textarea,
+  select {
+    padding: 0.95rem 1rem;
+    font-size: 1rem;
+    border: 2px solid #ddd;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    background-color: #fafbff;
+    width: 100%;
+  }
+
+  input:focus,
+  textarea:focus,
+  select:focus {
+    outline: none;
+    border-color: #0078d7;
+    background-color: white;
+    box-shadow: 0 0 0 4px rgba(0, 120, 215, 0.18);
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 120px;
+  }
+
+  .checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    max-height: 300px;
+    overflow-y: auto;
+    padding: 1rem;
+    background: #f8fbff;
+    border: 2px solid #ddd;
+    border-radius: 12px;
+  }
+
+  .checkbox-item {
+    display: flex;
+    align-items: center;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+
+  .checkbox-item input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin-right: 12px;
+    accent-color: #0078d7;
+    cursor: pointer;
+  }
+
+  .checkbox-item label {
+    font-weight: normal;
+    cursor: pointer;
+    margin: 0;
+    flex: 1;
+  }
+
+  .small {
+    font-size: 0.9rem;
+    color: #555;
+    margin-top: 0.5rem;
+    line-height: 1.5;
+  }
+
+  .flash-error {
+    background-color: #fce8e6;
+    color: #c53030;
+    padding: 1.2rem;
+    border-radius: 12px;
+    margin-bottom: 1.8rem;
+    font-weight: 500;
+    border-left: 6px solid #c53030;
+    text-align: center;
+  }
+
+  .actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 2rem;
+    gap: 1rem;
+  }
+
+  button {
+    background: linear-gradient(to right, #0078d7, #005a9e);
+    color: white;
+    padding: 1.1rem 2rem;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 20px rgba(0, 120, 215, 0.35);
+    flex: 1;
+  }
+
+  button:hover {
+    background: linear-gradient(to right, #005a9e, #004a87);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(0, 120, 215, 0.45);
+  }
+
+  .btn-secondary {
+    background: #6c757d !important;
+  }
+
+  .btn-secondary:hover {
+    background: #5a6268 !important;
+  }
+
+  .back-link {
+    display: block;
+    margin-top: 2rem;
+    color: #0078d7;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    text-align: center;
+  }
+
+  .back-link:hover {
+    color: #005a9e;
+    text-decoration: underline;
+  }
+
+  @media (max-width: 480px) {
+    main {
+      padding: 2.5rem 2rem; 
+      margin: 2rem auto;
+     }
+    .actions { 
+      flex-direction: column;
+     }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <img src="{{ url_for('static', filename='sdm_logo.png') }}" alt="SDM College Logo">
+  <h1>Sri Dharmasthala Manjunatheshwara College (Autonomous) Ujire-574 240</h1>
+</header>
+
+<main>
+  <h2>Edit Task</h2>
+
+  {% with messages = get_flashed_messages(category_filter=["error"]) %}
+    {% if messages %}
+      {% for message in messages %}
+        <div class="flash-error">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <form method="POST" enctype="multipart/form-data">
+    <label for="title">Title</label>
+    <input type="text" id="title" name="title" value="{{ task.title }}" required />
+
+    <label for="description">Description</label>
+    <textarea id="description" name="description" rows="5">{{ task.description }}</textarea>
+
+    <!-- CHECKBOXES FOR ASSIGNMENT -->
+    <label>Assigned To <span style="font-weight:normal; color:#555;">(Check one or more)</span></label>
+    <div class="checkbox-group">
+      {% if lecturers %}
+        {% for lecturer in lecturers %}
+          <div class="checkbox-item">
+            <input type="checkbox" name="assigned_to" value="{{ lecturer }}" id="lec_edit_{{ loop.index }}"
+                   {% if lecturer in current_assignees %}checked{% endif %}>
+            <label for="lec_edit_{{ loop.index }}">{{ lecturer }}</label>
+          </div>
+        {% endfor %}
+      {% else %}
+        <p style="color:#888; font-style:italic;">No lecturers available.</p>
+      {% endif %}
+    </div>
+    <div class="small">
+      Currently assigned: <strong>{{ current_assignees|join(', ') or 'None' }}</strong>
+    </div>
+
+    <label for="status">Status</label>
+    <select id="status" name="status">
+      <option value="Pending" {% if task.status == 'Pending' %}selected{% endif %}>Pending</option>
+      <option value="In Progress" {% if task.status == 'In Progress' %}selected{% endif %}>In Progress</option>
+      <option value="Completed" {% if task.status == 'Completed' %}selected{% endif %}>Completed</option>
+    </select>
+
+    <label for="priority">Priority</label>
+    <select id="priority" name="priority">
+      <option value="High" {% if task.priority == 'High' %}selected{% endif %}>High</option>
+      <option value="Medium" {% if task.priority == 'Medium' %}selected{% endif %}>Medium</option>
+      <option value="Low" {% if task.priority == 'Low' %}selected{% endif %}>Low</option>
+    </select>
+
+    <label for="due_date">Due Date</label>
+    <input type="date" id="due_date" name="due_date" value="{{ task.due_date }}" required />
+
+    <label for="attachment">Replace Attachment (optional)</label>
+    <input type="file" id="attachment" name="attachment"
+           accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.png,.jpg,.jpeg,.zip,.rar" />
+    <div class="small">
+      {% if task.attachment %}
+        Current file: <strong>{{ task.attachment }}</strong>
+      {% else %}
+        No attachment.
+      {% endif %}
+      <br>Allowed: PDF, Word, Excel, PowerPoint, TXT, Images, ZIP, RAR
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn-secondary" onclick="window.location.href='{{ url_for('dashboard_hod') }}'">
+        Cancel
+      </button>
+      <button type="submit">Save Changes</button>
+    </div>
+  </form>
+
+  <a href="{{ url_for('dashboard_hod') }}" class="back-link">← Back to Dashboard</a>
+</main>
+
+</body>
+</html>
